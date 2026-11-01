@@ -208,9 +208,11 @@ img, video { max-width: 100%; }
 
 .links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-left: auto; }
 .links a {
+  min-width: 44px;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
   font: 600 .84rem/1 var(--cond);
   letter-spacing: .14em;
