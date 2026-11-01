@@ -49,6 +49,12 @@
       label: 'Riso',
       css: '/designs/riso-2026-10.css?v=20261009-trio',
       defaultTheme: 'light'
+    }),
+    Object.freeze({
+      id: 'survey-2026-11',
+      label: 'Field Survey',
+      css: '/designs/survey-2026-11.css?v=20261101-field-survey',
+      defaultTheme: 'light'
     })
   ]);
   const latest = designs[designs.length - 1];
