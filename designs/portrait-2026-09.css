@@ -759,3 +759,6 @@ video { display: block; width: 100%; height: auto; background: #090909; }
   .monthly-redesign, .home-icon-circle, .design-switcher__button, video { border: 2px solid CanvasText; box-shadow: none; }
   .monthly-redesign__message::before { color: LinkText; }
 }
+
+/* Fix: nav links keep a 44px minimum tap width */
+.header .links a { min-width: 44px; justify-content: center; justify-items: center; }

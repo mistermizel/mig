@@ -441,3 +441,6 @@ video { display: block; width: 100%; height: auto; background: #000; }
   .header { border-bottom: 1px solid CanvasText; }
   body:has(#bio) .home-intro::after { background: CanvasText; }
 }
+
+/* Fix: nav links keep a 44px minimum tap width */
+.header .links a { min-width: 44px; justify-content: center; justify-items: center; }

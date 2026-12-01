@@ -479,3 +479,6 @@ video { display: block; width: 100%; height: auto; border: 1px solid var(--ink);
   .home-icon-circle, .inventory li::before { forced-color-adjust: auto; background: ButtonFace; }
   body:has(#bio) .entry, body:has(#pages) .index-list, .procon, video { border: 2px solid CanvasText; box-shadow: none; }
 }
+
+/* Fix: nav links keep a 44px minimum tap width */
+.header .links a { min-width: 44px; justify-content: center; justify-items: center; }

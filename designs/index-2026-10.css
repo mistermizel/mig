@@ -508,6 +508,9 @@ video { display: block; width: 100%; height: auto; background: #000; }
   .procon { grid-template-columns: 1fr; }
   .colophon { grid-template-columns: 1fr; row-gap: 12px; }
   .sig, .colophon p:last-child { grid-column: 1; justify-self: start; text-align: left; }
+  /* Fix: countdown + switcher no longer share a row, so the → arrow is never cut off on phones */
+  .monthly-redesign time { grid-column: 1 / -1; }
+  .design-switcher { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -516,3 +519,6 @@ video { display: block; width: 100%; height: auto; background: #000; }
   .wordmark::before, body:has(#bio) main::before { background: CanvasText; }
   .home-icon-circle::before { background: linear-gradient(135deg, CanvasText 50%, transparent 50%); }
 }
+
+/* Fix: nav links keep a 44px minimum tap width */
+.header .links a { min-width: 44px; justify-content: center; justify-items: center; }
