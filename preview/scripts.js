@@ -134,7 +134,7 @@
       link.setAttribute('rel', [...rel].join(' '));
     });
 
-    const nextRedesign = new Date('2026-12-01T09:00:00+07:00');
+    const nextRedesign = new Date('2027-01-01T09:00:00+07:00');
     const banner = document.createElement('aside');
     banner.className = 'monthly-redesign';
     banner.setAttribute('aria-label', 'Monthly website redesign');
@@ -175,6 +175,7 @@
         stylesheet.href = selected.css;
         document.documentElement.dataset.design = selected.id;
         if (typeof history.applyTheme === 'function') history.applyTheme(selected);
+        if (typeof history.loadScript === 'function') history.loadScript(selected);
         try { sessionStorage.setItem('wimDesign', selected.id); } catch (_) {}
         syncTheme();
         syncDesignStatus();

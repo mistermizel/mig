@@ -55,6 +55,13 @@
       label: 'Field Survey',
       css: '/designs/survey-2026-11.css?v=20261101-field-survey',
       defaultTheme: 'light'
+    }),
+    Object.freeze({
+      id: 'whiteboard-2026-12',
+      label: 'Whiteboard',
+      css: '/designs/whiteboard-2026-12.css?v=20261201-whiteboard',
+      script: '/designs/whiteboard-2026-12.js?v=20261201-whiteboard',
+      defaultTheme: 'light'
     })
   ]);
   const latest = designs[designs.length - 1];
@@ -94,7 +101,22 @@
     return theme;
   };
 
+  // Optional design-gated enhancement: a design may ship one small local
+  // script. It is only fetched once that design is shown, and it must undo
+  // itself when root.dataset.design changes to another design.
+  const loadedScripts = new Set();
+  const loadScript = (design) => {
+    if (!design || typeof design.script !== 'string' || !design.script.startsWith('/designs/')) return;
+    if (loadedScripts.has(design.script)) return;
+    loadedScripts.add(design.script);
+    const script = document.createElement('script');
+    script.src = design.script;
+    script.async = true;
+    document.head.append(script);
+  };
+
   applyTheme(selected);
+  loadScript(selected);
 
   window.WIM_DESIGN_HISTORY = Object.freeze({
     designs,
@@ -102,6 +124,7 @@
     selected: selected.id,
     applyTheme,
     setTheme,
-    themeFor
+    themeFor,
+    loadScript
   });
 })();
