@@ -17,6 +17,7 @@
   let frame = 0;
   let animateNext = false;
   let activeToken = 0;
+  let lastSignature = '';
 
   const isActive = () => root.dataset.design === DESIGN;
 
@@ -313,11 +314,16 @@
     layer.setAttribute('height', String(height));
     layer.setAttribute('viewBox', `0 0 ${width} ${height}`);
     const animate = animateNext && !reduced.matches;
-    animateNext = false;
     const fresh = document.createDocumentFragment();
     const holder = document.createElementNS(NS, 'g');
     fresh.append(holder);
     draw(new Sketch(holder, animate), base);
+    // Seeded strokes: same layout gives the same drawing. Skip identical
+    // redraws so observer ticks never restart or cut short the draw-on.
+    const signature = `${width}x${height}|${[...holder.children].map((p) => p.getAttribute('d')).join('|')}`;
+    if (signature === lastSignature) return;
+    lastSignature = signature;
+    animateNext = false;
     layer.replaceChildren(fresh);
     layer.classList.toggle('is-drawing', animate);
     root.classList.add('wb-live');
@@ -379,6 +385,7 @@
     window.removeEventListener('resize', schedule);
     if (layer) layer.remove();
     layer = null;
+    lastSignature = '';
     root.classList.remove('wb-live');
   };
 
